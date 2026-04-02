@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poultry Farm Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            background-image: url("chickenimg.jpg");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 80, 140, 0.45);
+            z-index: 0;
+        }
+
+        header, nav, .container-main, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0,119,182,0.92) 0%, rgba(0,180,216,0.92) 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            border-bottom: 3px solid rgba(0,95,138,0.8);
+            backdrop-filter: blur(4px);
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            background-color: rgba(240,250,255,0.88);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            border-bottom: 2px solid rgba(0,119,182,0.7);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            backdrop-filter: blur(6px);
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #0077b6;
+            font-size: 16px;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #0077b6;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .container-main {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        main {
+            flex: 1;
+            background-color: rgba(255,255,255,0.88);
+            border: 2px solid rgba(0,119,182,0.6);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        main h2 {
+            color: #0077b6;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #0077b6;
+            padding-bottom: 10px;
+        }
+
+        aside {
+            width: 250px;
+            background-color: rgba(208,238,250,0.88);
+            border: 2px solid rgba(0,119,182,0.6);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        aside h3 {
+            color: #0077b6;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #0077b6;
+            padding-bottom: 10px;
+        }
+
+        aside a {
+            display: block;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            color: white;
+            background-color: #0077b6;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        aside a:hover {
+            background-color: #005f8a;
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        .nav-tabs {
+            border-bottom: 2px solid #0077b6;
+            margin-bottom: 20px;
+        }
+
+        .nav-tabs .nav-link {
+            color: #0077b6;
+            font-weight: 600;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 12px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            background-color: rgba(0,119,182,0.08);
+            border-bottom-color: #0077b6;
+            color: #005f8a;
+        }
+
+        .nav-tabs .nav-link.active {
+            background-color: transparent;
+            border-bottom-color: #0077b6;
+            color: #005f8a;
+        }
+
+        .tab-content {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            background-color: rgba(250,254,255,0.7);
+        }
+
+        .form-label {
+            color: #0077b6;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            border: 1px solid #0077b6;
+            border-radius: 5px;
+            padding: 10px 12px;
+            transition: all 0.3s ease;
+            background-color: rgba(255,255,255,0.9);
+        }
+
+        .form-control:focus {
+            border-color: #005f8a;
+            box-shadow: 0 0 8px rgba(0,119,182,0.25);
+            outline: none;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .btn-success {
+            background-color: #0077b6 !important;
+            border-color: #0077b6 !important;
+            padding: 10px 30px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success:hover {
+            background-color: #005f8a !important;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background-color: #0077b6 !important;
+            border-color: #0077b6 !important;
+        }
+
+        .btn-primary:hover {
+            background-color: #005f8a !important;
+        }
+
+        .card {
+            border: 2px solid #0077b6 !important;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: rgba(255,255,255,0.92);
+        }
+
+        .card-header {
+            background-color: #0077b6 !important;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px 6px 0 0 !important;
+        }
+
+        footer {
+            background: linear-gradient(135deg, rgba(0,119,182,0.92) 0%, rgba(0,95,138,0.92) 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            border-top: 3px solid rgba(0,95,138,0.8);
+            position: relative;
+            z-index: 1;
+            backdrop-filter: blur(4px);
+        }
+
+        .welcome-text {
+            font-size: 18px;
+            color: #0077b6;
+            font-weight: 600;
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: rgba(208,238,250,0.7);
+            border-left: 4px solid #0077b6;
+            border-radius: 5px;
+        }
+
+        .table-success {
+            background-color: #0077b6 !important;
+        }
+
+        .table-success th {
+            color: white !important;
+        }
+
+        @media (max-width: 768px) {
+            .container-main {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            aside {
+                width: 100%;
+                position: relative;
+                top: auto;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            main {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🐔 Poultry Farm Management System</h1>
+    </header>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#farmers">Farmers</a>
+        <a href="#sales">Sales</a>
+        <a href="#feed">Feed</a>
+        <a href="#reports">Reports</a>
+    </nav>
+
+    <div class="container-main">
+        <main>
+            <div class="welcome-text">
+                Welcome to Poultry Farm Management System
+            </div>
+
+            <ul class="nav nav-tabs" id="farmTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">
+                        Home
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="addfarmer-tab" data-bs-toggle="tab" data-bs-target="#addfarmer" type="button" role="tab" aria-controls="addfarmer" aria-selected="false">
+                        Add Farmer
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="farmers-tab" data-bs-toggle="tab" data-bs-target="#farmers" type="button" role="tab" aria-controls="farmers" aria-selected="false">
+                        Farmers List
+                    </button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="farmTabsContent">
+
+                <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
+                    <h2>Welcome to the System</h2>
+                    <p>This Poultry Farm Management System is designed to help you manage:</p>
+                    <ul>
+                        <li><strong>Farmer Information:</strong> Register and manage farmer details</li>
+                        <li><strong>Chicken Inventory:</strong> Track chicken stocks and types</li>
+                        <li><strong>Sales:</strong> Record and monitor farm sales</li>
+                        <li><strong>Feed Management:</strong> Manage feed inventory and costs</li>
+                        <li><strong>Reports:</strong> Generate business reports and analytics</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #555;">
+                        <strong>System Benefits:</strong> Streamlined operations, better record keeping, improved decision making, and increased profitability.
+                    </p>
+                </div>
+
+                <div class="tab-pane fade" id="addfarmer" role="tabpanel" aria-labelledby="addfarmer-tab">
+                    <h2>Add New Farmer</h2>
+                    <div class="card">
+                        <div class="card-header">
+                            Farmer Registration Form
+                        </div>
+                        <div class="card-body">
+                            <form id="farmerForm">
+                                <div class="form-group">
+                                    <label for="farmerName" class="form-label">Full Name <span style="color: red;">*</span></label>
+                                    <input type="text" class="form-control" id="farmerName" placeholder="Enter farmer's full name" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="farmerId" class="form-label">ID Number <span style="color: red;">*</span></label>
+                                    <input type="text" class="form-control" id="farmerId" placeholder="Enter ID number" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="farmerDOB" class="form-label">Date of Birth <span style="color: red;">*</span></label>
+                                    <input type="date" class="form-control" id="farmerDOB" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="farmerLocation" class="form-label">Location <span style="color: red;">*</span></label>
+                                    <input type="text" class="form-control" id="farmerLocation" placeholder="Enter farm location or address" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="farmerPhone" class="form-label">Phone Number <span style="color: red;">*</span></label>
+                                    <input type="tel" class="form-control" id="farmerPhone" placeholder="Enter phone number" required>
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-success">Register Farmer</button>
+                                    <button type="reset" class="btn btn-secondary ms-2">Clear</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-pane fade" id="farmers" role="tabpanel" aria-labelledby="farmers-tab">
+                    <h2>Registered Farmers</h2>
+                    <p>Farmer list will appear here once records are added to the system.</p>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead class="table-success">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>ID Number</th>
+                                    <th>Date of Birth</th>
+                                    <th>Location</th>
+                                    <th>Phone Number</th>
+                                </tr>
+                            </thead>
+                            <tbody id="farmersList">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">No farmers registered yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <aside>
+            <h3>Quick Menu</h3>
+            <a onclick="document.getElementById('addfarmer-tab').click()">Add Farmer</a>
+            <a href="#" onclick="alert('Add Chicken feature coming soon!')">Add Chicken</a>
+            <a href="#" onclick="alert('View Reports feature coming soon!')">View Reports</a>
+            <a href="#" onclick="alert('Sales Management coming soon!')">Sales</a>
+            <a href="#" onclick="alert('Feed Management coming soon!')">Feed</a>
+        </aside>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Poultry Farm Management System. All rights reserved. | Built with Bootstrap & Flexbox</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.getElementById('farmerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('farmerName').value;
+            const id = document.getElementById('farmerId').value;
+            const dob = document.getElementById('farmerDOB').value;
+            const location = document.getElementById('farmerLocation').value;
+            const phone = document.getElementById('farmerPhone').value;
+
+            const tableBody = document.getElementById('farmersList');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${name}</td>
+                <td>${id}</td>
+                <td>${dob}</td>
+                <td>${location}</td>
+                <td>${phone}</td>
+            `;
+
+            const noDataRow = tableBody.querySelector('tr td[colspan="5"]');
+            if (noDataRow) {
+                noDataRow.parentElement.remove();
+            }
+
+            tableBody.appendChild(row);
+            this.reset();
+            alert('Farmer registered successfully!');
+        });
+    </script>
+
+</body>
+</html>
